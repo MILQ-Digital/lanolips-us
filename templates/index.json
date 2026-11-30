@@ -168,9 +168,9 @@
           "name": "Summer Sale June 2026",
           "settings": {
             "image_alignment": "image-center",
-            "slide_video_file": "shopify://files/videos/BLACK FRIDAY BANNER_3460x1748px (5).mp4",
+            "slide_video_file": "shopify://files/videos/CYBER MONDAY BANNER_3460x1748px (4).mp4",
             "slide_video_url": "",
-            "slide_video_file_mobile": "shopify://files/videos/BLACK FRIDAY BANNER_750x700px (3).mp4",
+            "slide_video_file_mobile": "shopify://files/videos/CYBER MONDAY BANNER_750x700px (3).mp4",
             "subheading": "",
             "subheading_script": "",
             "heading": "",
@@ -194,7 +194,7 @@
             "heading_outline_colour_mobile": "#2b4676",
             "text_color_mobile": "#2b4676",
             "hide_text_mobile": false,
-            "text_bg_mobile": "#000000",
+            "text_bg_mobile": "#FFFFFF",
             "btn_bg_mobile": "#fb558e",
             "heading_font_size_mobile": 31,
             "script_heading_font_size_mobile": 20
