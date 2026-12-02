@@ -38,6 +38,7 @@
         },
         "announcement_jxjjcr": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Cyber Monday Sale On Now - Shop 30% Off Storewide",
             "link": "shopify://collections/shop-all"
