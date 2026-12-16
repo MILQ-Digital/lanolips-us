@@ -67,6 +67,88 @@
             display: none;
           }
         {% endif %}
+
+        {%- comment -%} LL-253: optional mobile overrides. Blank / "Same as desktop" outputs nothing. {%- endcomment -%}
+        {%- liquid
+          assign bs = block.settings
+          assign m_wrapper = '#Slider-' | append: section.id | append: ' .slideshow__text-wrapper-' | append: block.id
+          assign m_box = m_wrapper | append: ' .slideshow__text'
+          assign m_btn = '#Slider-' | append: section.id | append: ' .banner__buttons .button-' | append: block.id
+        -%}
+
+        {%- comment -%} Typography {%- endcomment -%}
+        {{ m_box }} .banner__heading-{{ block.id }} {
+          {%- if bs.heading_line_height_mobile != blank %}line-height: {{ bs.heading_line_height_mobile }}%;{% endif -%}
+          {%- if bs.heading_letter_spacing_mobile != blank %}letter-spacing: {{ bs.heading_letter_spacing_mobile }}px !important;{% endif -%}
+          {%- if bs.heading_font_weight_mobile != 'inherit' %}font-weight: {{ bs.heading_font_weight_mobile }};{% endif -%}
+          {%- if bs.heading_font_style_mobile != 'inherit' %}font-style: {{ bs.heading_font_style_mobile }};{% endif -%}
+          {%- if bs.heading_text_transform_mobile != 'inherit' %}text-transform: {{ bs.heading_text_transform_mobile }};{% endif -%}
+          {%- if bs.heading_margin_bottom_mobile != blank %}margin-bottom: {{ bs.heading_margin_bottom_mobile }}px;{% endif -%}
+        }
+        {{ m_box }} .banner__sub_heading-{{ block.id }} {
+          {%- if bs.subheading_font_size_mobile != blank %}font-size: {{ bs.subheading_font_size_mobile }}px;{% endif -%}
+          {%- if bs.subheading_color_mobile != blank %}color: {{ bs.subheading_color_mobile }};{% endif -%}
+          {%- if bs.hide_subheading_mobile %}display: none;{% endif -%}
+        }
+        {{ m_box }} .banner__text-{{ block.id }} {
+          {%- if bs.text_font_size_mobile != blank %}font-size: {{ bs.text_font_size_mobile }}px; line-height: 1.45;{% endif -%}
+          {%- if bs.text_content_color_mobile != blank %}color: {{ bs.text_content_color_mobile }};{% endif -%}
+          {%- if bs.text_margin_bottom_mobile != blank %}margin-bottom: {{ bs.text_margin_bottom_mobile }}px;{% endif -%}
+          {%- if bs.hide_content_mobile %}display: none;{% endif -%}
+        }
+
+        {%- comment -%} Buttons {%- endcomment -%}
+        {{ m_wrapper }} .banner__buttons {
+          {%- if bs.btn_alignment_mobile != 'inherit' %}display: flex; width: 100%; justify-content: {{ bs.btn_alignment_mobile }};{% endif -%}
+          {%- if bs.hide_button_mobile %}display: none;{% endif -%}
+        }
+        {{ m_btn }} {
+          {%- if bs.btn_text_color_mobile != blank %}color: {{ bs.btn_text_color_mobile }};{% endif -%}
+          {%- if bs.btn_border_color_mobile != blank %}border: 1px solid {{ bs.btn_border_color_mobile }};{% endif -%}
+          {%- if bs.btn_font_size_mobile != blank %}font-size: {{ bs.btn_font_size_mobile }}px;{% endif -%}
+          {%- if bs.btn_radius_mobile != blank %}border-radius: {{ bs.btn_radius_mobile }}px;{% endif -%}
+          {%- if bs.btn_padding_x_mobile != blank %}padding-left: {{ bs.btn_padding_x_mobile }}px; padding-right: {{ bs.btn_padding_x_mobile }}px;{% endif -%}
+          {%- if bs.btn_height_mobile != blank %}min-height: {{ bs.btn_height_mobile }}px;{% endif -%}
+          {%- if bs.btn_full_width_mobile %}width: 100%;{% endif -%}
+        }
+        {%- if bs.btn_hover_bg_mobile != blank or bs.btn_hover_text_color_mobile != blank %}
+          {{ m_btn }}:hover {
+            {%- if bs.btn_hover_bg_mobile != blank %}background-color: {{ bs.btn_hover_bg_mobile }};{% endif -%}
+            {%- if bs.btn_hover_text_color_mobile != blank %}color: {{ bs.btn_hover_text_color_mobile }};{% endif -%}
+          }
+        {%- endif %}
+
+        {%- comment -%} Spacing & layout {%- endcomment -%}
+        {{ m_wrapper }} {
+          {%- if bs.content_position_mobile != 'inherit' -%}
+            {%- assign m_pos = bs.content_position_mobile | split: '-' -%}
+            {%- case m_pos[0] -%}
+              {%- when 'top' %}align-items: flex-start;
+              {%- when 'bottom' %}align-items: flex-end;
+              {%- else %}align-items: center;
+            {%- endcase -%}
+            {%- case m_pos[1] -%}
+              {%- when 'left' %}justify-content: flex-start;
+              {%- when 'right' %}justify-content: flex-end;
+              {%- else %}justify-content: center;
+            {%- endcase -%}
+          {%- endif -%}
+          {%- if bs.wrapper_padding_mobile != blank %}padding: {{ bs.wrapper_padding_mobile }}px;{% endif -%}
+        }
+        {{ m_box }} {
+          {%- if bs.text_padding_top_mobile != blank %}padding-top: {{ bs.text_padding_top_mobile }}px;{% endif -%}
+          {%- if bs.text_padding_right_mobile != blank %}padding-right: {{ bs.text_padding_right_mobile }}px;{% endif -%}
+          {%- if bs.text_padding_bottom_mobile != blank %}padding-bottom: {{ bs.text_padding_bottom_mobile }}px;{% endif -%}
+          {%- if bs.text_padding_left_mobile != blank %}padding-left: {{ bs.text_padding_left_mobile }}px;{% endif -%}
+          {%- if bs.text_margin_top_mobile != blank %}margin-top: {{ bs.text_margin_top_mobile }}px;{% endif -%}
+          {%- if bs.content_width_mobile != blank %}max-width: {{ bs.content_width_mobile }}%;{% endif -%}
+          {%- if bs.content_box_bg_mobile != blank %}background: {{ bs.content_box_bg_mobile }};{% endif -%}
+        }
+        {%- if bs.image_overlay_opacity_mobile != blank %}
+          #Slider-{{ section.id }} #Slide-{{ section.id }}-{{ forloop.index }} .banner__media::after {
+            opacity: {{ bs.image_overlay_opacity_mobile | divided_by: 100.0 }};
+          }
+        {%- endif %}
       }
 
     {% endfor %}
@@ -293,7 +375,12 @@
                   {% endif %}
                   class="button {% if block.settings.button_style_secondary %}button--secondary{% else %}button--primary{% endif %} button-{{ block.id }}"
                 >
-                  {{- block.settings.button_label | escape -}} <span class="visually-hidden"> - {{ block.settings.heading | escape }}</span>
+                  {%- if block.settings.button_label_mobile != blank -%}
+                    <span class="small-hide">{{- block.settings.button_label | escape -}}</span>
+                    <span class="medium-hide large-up-hide">{{- block.settings.button_label_mobile | escape -}}</span>
+                  {%- else -%}
+                    {{- block.settings.button_label | escape -}}
+                  {%- endif %} <span class="visually-hidden"> - {{ block.settings.heading | escape }}</span>
                 </a>
               </div>
             {%- endif -%}
@@ -807,7 +894,7 @@
         {
           "type": "color",
           "id": "btn_bg_mobile",
-          "label": "Butto background in mobile",
+          "label": "Button background in mobile",
           "default": "#2B4676"
         },
         {
@@ -827,6 +914,251 @@
           "max": 72,
           "step": 1,
           "default": 16
+        },
+        {
+          "type": "header",
+          "content": "Mobile typography",
+          "info": "Leave blank or 'Same as desktop' to keep the current style."
+        },
+        {
+          "type": "select",
+          "id": "heading_font_weight_mobile",
+          "label": "Heading font weight (mobile)",
+          "default": "inherit",
+          "options": [
+            { "value": "inherit", "label": "Same as desktop" },
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi bold" },
+            { "value": "700", "label": "Bold" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "heading_font_style_mobile",
+          "label": "Heading font style (mobile)",
+          "default": "inherit",
+          "options": [
+            { "value": "inherit", "label": "Same as desktop" },
+            { "value": "normal", "label": "Normal" },
+            { "value": "italic", "label": "Italic" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "heading_text_transform_mobile",
+          "label": "Heading letter case (mobile)",
+          "default": "inherit",
+          "options": [
+            { "value": "inherit", "label": "Same as desktop" },
+            { "value": "none", "label": "As typed" },
+            { "value": "capitalize", "label": "Capitalise Each Word" },
+            { "value": "uppercase", "label": "UPPERCASE" },
+            { "value": "lowercase", "label": "lowercase" }
+          ]
+        },
+        {
+          "type": "number",
+          "id": "heading_line_height_mobile",
+          "label": "Heading line height (%) (mobile)",
+          "info": "e.g. 120"
+        },
+        {
+          "type": "number",
+          "id": "heading_letter_spacing_mobile",
+          "label": "Heading letter spacing (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "subheading_font_size_mobile",
+          "label": "Subheading font size (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_font_size_mobile",
+          "label": "Content font size (px) (mobile)"
+        },
+        {
+          "type": "header",
+          "content": "Mobile colours"
+        },
+        {
+          "type": "color",
+          "id": "subheading_color_mobile",
+          "label": "Subheading colour (mobile)",
+          "info": "Blank uses 'Text color in mobile'."
+        },
+        {
+          "type": "color",
+          "id": "text_content_color_mobile",
+          "label": "Content colour (mobile)",
+          "info": "Blank uses 'Text color in mobile'."
+        },
+        {
+          "type": "color",
+          "id": "content_box_bg_mobile",
+          "label": "Content box background (mobile)",
+          "info": "Background directly behind the text. Useful when text sits on the image."
+        },
+        {
+          "type": "number",
+          "id": "image_overlay_opacity_mobile",
+          "label": "Image overlay opacity (%) (mobile)",
+          "info": "0 to 100. Blank uses the desktop overlay."
+        },
+        {
+          "type": "header",
+          "content": "Mobile button"
+        },
+        {
+          "type": "text",
+          "id": "button_label_mobile",
+          "label": "Button label (mobile)",
+          "info": "Blank uses the desktop label."
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_button_mobile",
+          "label": "Hide button on mobile",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color_mobile",
+          "label": "Button text colour (mobile)"
+        },
+        {
+          "type": "color",
+          "id": "btn_border_color_mobile",
+          "label": "Button border colour (mobile)"
+        },
+        {
+          "type": "color",
+          "id": "btn_hover_bg_mobile",
+          "label": "Button hover background (mobile)"
+        },
+        {
+          "type": "color",
+          "id": "btn_hover_text_color_mobile",
+          "label": "Button hover text colour (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "btn_font_size_mobile",
+          "label": "Button font size (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "btn_radius_mobile",
+          "label": "Button corner radius (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "btn_height_mobile",
+          "label": "Button height (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "btn_padding_x_mobile",
+          "label": "Button side padding (px) (mobile)"
+        },
+        {
+          "type": "checkbox",
+          "id": "btn_full_width_mobile",
+          "label": "Full-width button on mobile",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "btn_alignment_mobile",
+          "label": "Button position (mobile)",
+          "default": "inherit",
+          "options": [
+            { "value": "inherit", "label": "Same as text alignment" },
+            { "value": "flex-start", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Right" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing & layout"
+        },
+        {
+          "type": "select",
+          "id": "content_position_mobile",
+          "label": "Content position (mobile)",
+          "info": "Applies when text sits on the image (section setting 'Show content below images on mobile' turned off).",
+          "default": "inherit",
+          "options": [
+            { "value": "inherit", "label": "Same as current" },
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top center" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "middle-left", "label": "Middle left" },
+            { "value": "middle-center", "label": "Middle center" },
+            { "value": "middle-right", "label": "Middle right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ]
+        },
+        {
+          "type": "number",
+          "id": "content_width_mobile",
+          "label": "Content max width (%) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "wrapper_padding_mobile",
+          "label": "Outer spacing around content (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_padding_top_mobile",
+          "label": "Content padding top (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_padding_bottom_mobile",
+          "label": "Content padding bottom (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_padding_left_mobile",
+          "label": "Content padding left (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_padding_right_mobile",
+          "label": "Content padding right (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_margin_top_mobile",
+          "label": "Content margin top (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "heading_margin_bottom_mobile",
+          "label": "Space below heading (px) (mobile)"
+        },
+        {
+          "type": "number",
+          "id": "text_margin_bottom_mobile",
+          "label": "Space below content (px) (mobile)"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_subheading_mobile",
+          "label": "Hide subheading on mobile",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_content_mobile",
+          "label": "Hide content text on mobile",
+          "default": false
         }
       ]
     }
