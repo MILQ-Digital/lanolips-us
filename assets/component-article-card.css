@@ -54,6 +54,25 @@
   font-size: var(--heading-sm)
 }
 
+/* component-card.css sets .card__content { z-index: -1 } on desktop (LL-174),
+   which drops article titles and "Read Article" links behind the card. */
+.article-card .card__content {
+  z-index: auto;
+}
+
+/* Make the whole article card clickable via the title link. */
+.article-card .card__heading > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.article-card .text_link {
+  position: relative;
+  z-index: 2;
+}
+
 .blog-articles .article-card .card__information,
 .blog__posts .article-card .card__information {
   padding-left: 2rem;
