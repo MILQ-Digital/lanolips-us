@@ -123,23 +123,11 @@
             "link": "",
             "button_style_secondary": false
           }
-        },
-        "column_influencer_squad": {
-          "type": "column",
-          "settings": {
-            "media_type": "image",
-            "title": "Influencer Squad Application:",
-            "text": "<p>Are you an influencer with an established audience? We would like to hear from you.</p>",
-            "link_label": "Click Here",
-            "link": "/pages/influencer-application",
-            "button_style_secondary": false
-          }
         }
       },
       "block_order": [
         "column_fhC3TL",
-        "column_73LdDY",
-        "column_influencer_squad"
+        "column_73LdDY"
       ],
       "settings": {
         "title": "",
