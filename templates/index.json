@@ -129,6 +129,7 @@
         "slide_6LweMm": {
           "type": "slide",
           "name": "101 Delicious",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/lanolips-holiday-desktop-banner.jpg",
             "mobileimage": "shopify://shop_images/lanolips-holiday-mobile-banner.jpg",
@@ -166,7 +167,6 @@
         "slide_NAx7bN": {
           "type": "slide",
           "name": "15% Off Sitewide",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/end-of-year-sale-desktop-banner.png",
             "mobileimage": "shopify://shop_images/end-of-year-sale-mobile-banner.png",
